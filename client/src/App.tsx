@@ -8,7 +8,7 @@ import { AuthProvider, useAuth } from "@/hooks/use-auth";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import NotFound from "@/pages/not-found";
-import Landing from "@/pages/Landing";
+import Simulator from "@/pages/Simulator";
 import AuthPage from "@/pages/Auth";
 import Dashboard from "@/pages/Dashboard";
 import AdminPage from "@/pages/Admin";
@@ -21,7 +21,11 @@ import { Loader2 } from "lucide-react";
 import { AUTH_CONFIG } from "@/config/auth";
 
 // Protected Route Wrapper
-function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
+function ProtectedRoute({
+  component: Component,
+}: {
+  component: React.ComponentType;
+}) {
   const { user, isLoading } = useAuth();
 
   React.useEffect(() => {
@@ -55,11 +59,11 @@ function Router() {
   return (
     <Switch>
       {/* Public Routes */}
-      <Route path={AUTH_CONFIG.LANDING_PATH} component={Landing} />
+      <Route path={AUTH_CONFIG.LANDING_PATH} component={Simulator} />
       <Route path="/mentions-legales" component={MentionsLegales} />
       <Route path="/cgu" component={CGU} />
       <Route path="/confidentialite" component={Confidentialite} />
-      
+
       <Route path={AUTH_CONFIG.LOGIN_PATH}>
         {user ? <Redirect to={AUTH_CONFIG.REDIRECT_PATH} /> : <AuthPage />}
       </Route>
@@ -87,7 +91,7 @@ function Router() {
       <Route path="/admin/users">
         <ProtectedRoute component={AdminPage} />
       </Route>
-      
+
       {/* Fallback */}
       <Route component={NotFound} />
     </Switch>
